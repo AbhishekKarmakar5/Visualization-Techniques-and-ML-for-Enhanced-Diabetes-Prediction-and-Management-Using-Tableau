@@ -1,0 +1,57 @@
+PROJECT MOVE ABOUT :-
+1) About the Dataset
+	- Classification
+	- 9 Features
+2) Data Analysis using Python and Tableau
+	- Tableau - Visualization/Analysis and draw conclusion [Tableau_Story]
+	- Python - Preprocessing [Code_Explaination]
+3) Finding out the problem causing data (0 values) and creating field using Python(using function) as well as tableau (using filter).
+4) Filtering using Python as well as Tableau
+	- IF (sum([Age]) <= 31) THEN '21 to 31 years'
+
+5) Analysis through Tableau
+
+
+PART 1 :- 
+CONCLUSION DRAWN:-
+1) Criteria for Healthy persons are considered as Normal for SkinThickness <= 20 and age <= 25
+2) Insulin < 160
+3) 65 < BloodPressure < 80 and age <= 25
+4) Diabetes Prediction Function <= 1 and Age <= 25
+5) Healthy persons are concentrate with a BMI < 30 and skin thickness <= 20
+6) Glucose <= 105 and BMI <= 30 is healthy
+7) 4 > Pregnancies > 0 and generally age <= 30
+8) Criteria for Healthy persons are concentrate with an age <= 30 and glucose <= 120
+9) Healthy persons are concentrate with an blood pressure <= 80 and glucose <= 105
+10) BMI <= 30 and age <= 30 is considered to be healthy
+
+PART 1(a) :-
+1) Skin Thickness, Insulin, Glucose, Blood Pressure, BMI appeared to be high for 21-30 years and it decreases as age increases.
+2) Pregnancies appeared to be pretty much same for age 20-40 years. As age increases, the pregnancies decreases.
+3) Distribution Analysis:-
+   Parameters follows a guassian kind of distribution having right skewed data. 
+   It shows a biased rule for certain range.
+1) Blood Pressure range 70-80 occurs highest in public (or say no diabetes)
+2) BMI range 25-35 occurs highest in public is more baised.
+3) Skin Thickness range 8-24 occurs highest in public (or say no diabetes)
+4) Glucose range 95-105 occurs highest in public (or preferably no diabetes)
+5) Pregnancies is log-Normal, pregnancies < 3, has more people
+6) Insulin range 50-100 is more baised
+
+PART 1(a) 2 :-
+Box Plot for Outliers
+Table Calculations - Median Finding
+Age_Label Calculations, String type Age and Outcome
+
+
+If((sum([Age]) <= 30) AND (SUM([Skin Thickness]) <= 25)) AND (SUM([Insulin]) <= 160) 
+OR ((SUM([Blood Pressure]) >= 65) AND (SUM([Blood Pressure]) <= 80)) 
+OR ((SUM([Diabetes Pedigree Function]) <= 1) AND (sum([Age]) <= 25))
+AND ((SUM([BMI]) <= 30) AND (SUM([Skin Thickness]) <= 20)) 
+OR ((SUM([Glucose]) <= 105) AND (SUM([BMI]) <= 30))
+THEN 'NOT DIABETIC'
+
+ELSEIF(sum([Age]) > 25) AND (SUM([Skin Thickness]) > 20) AND (SUM([Insulin]) > 160) 
+AND ((SUM([Blood Pressure]) < 65) OR (SUM([Blood Pressure]) > 80)) AND (SUM([Diabetes Pedigree Function]) > 1)
+AND (SUM([BMI]) > 30) AND (SUM([Glucose]) > 105) 
+THEN 'DIABETIC'
